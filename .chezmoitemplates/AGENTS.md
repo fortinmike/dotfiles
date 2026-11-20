@@ -52,7 +52,7 @@
 
 ### Shell Commands
 
-When a command requires my configured toolchains, hooks, or authentication setup, load my normal shell environment (for example with `zsh -ic '<command>'`). Keep sandbox and approval settings unchanged, keep hooks enabled, and do not wrap commands in tools like Mise unnecessarily. If this fails, report the error and ask before investigating outside the authorized workspace.
+When a command requires my configured toolchains, hooks, or authentication setup, load my normal shell environment (for example with `zsh -ic '<command>'`). Do not wrap commands in tools like Mise unnecessarily. Never disable or bypass Git hooks. If this fails, report the error and ask before investigating outside the authorized workspace.
 
 ### Version Control
 
