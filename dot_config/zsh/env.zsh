@@ -1,16 +1,21 @@
 # PATH
 
+typeset -U PATH path
 export PATH="/usr/local/sbin:$PATH"
 export PATH="$PATH:$HOME/.local/bin" # Contains the binaries included in this repo
 
-# Homebrew location for early initialization (avoid PATH duplication)
+# Prefer standard Homebrew locations before shell startup has finished setting PATH
 if [ -x /opt/homebrew/bin/brew ]; then
-  export BREW_BIN=/opt/homebrew/bin/brew
+  BREW_BIN=/opt/homebrew/bin/brew
 elif [ -x /usr/local/bin/brew ]; then
-  export BREW_BIN=/usr/local/bin/brew
+  BREW_BIN=/usr/local/bin/brew
 elif [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
-  export BREW_BIN=/home/linuxbrew/.linuxbrew/bin/brew
+  BREW_BIN=/home/linuxbrew/.linuxbrew/bin/brew
+elif ! BREW_BIN="$(whence -p brew)"; then
+  print -u2 'Homebrew is required but brew was not found in standard locations or on PATH.'
+  return 1
 fi
+export BREW_BIN
 
 # Disable Analytics and Telemetry
 

@@ -2,7 +2,7 @@ ANTIDOTE_BUNDLE="$HOME/.config/zsh/antidote/plugins.txt"
 ANTIDOTE_CACHE="$HOME/.config/zsh/antidote/.zsh_plugins.zsh"
 
 # Use Homebrew's antidote (macOS + Linuxbrew)
-source "$($BREW_BIN --prefix antidote)/share/antidote/antidote.zsh"
+source "$("$BREW_BIN" --prefix antidote)/share/antidote/antidote.zsh"
 
 autoload -Uz compinit
 if [[ -z "$_comps" ]]; then

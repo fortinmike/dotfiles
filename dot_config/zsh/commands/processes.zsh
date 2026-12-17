@@ -1,9 +1,15 @@
-# Kill process via fuzzy finder
+# Request a graceful exit unless explicitly forced with fk -9
 fk() {
-  local selection pid
-  selection="$(ps -axo pid=,command= | fzf)"
-  pid="${selection%% *}"
-  [ -n "$pid" ] && kill -9 "$pid"
+  if [[ $# -gt 1 || ( $# -eq 1 && $1 != -9 ) ]]; then
+    print -u2 'Usage: fk [-9]'
+    return 2
+  fi
+
+  local selection pid rest
+  selection="$(ps -axo pid=,command= | fzf)" || return
+  read -r pid rest <<< "$selection"
+  [[ $pid == <1-> ]] || return 1
+  kill "$@" "$pid"
 }
 
 if [[ "$OSTYPE" == darwin* ]]; then

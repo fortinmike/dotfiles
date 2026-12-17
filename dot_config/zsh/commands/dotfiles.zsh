@@ -1,7 +1,7 @@
 _dot_update_plugins() {
   echo "Updating antidote plugins..."
   # Refresh antidote function in case Homebrew updated it during chezmoi apply.
-  source "$(${BREW_BIN:-brew} --prefix antidote 2>/dev/null)/share/antidote/antidote.zsh"
+  source "$("$BREW_BIN" --prefix antidote)/share/antidote/antidote.zsh" || return 1
   # Update antidote plugin database
   antidote update || return $?
   # Install or update our plugins
