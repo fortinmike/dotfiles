@@ -15,7 +15,7 @@ This is my ZSH configuration and personal dotfiles. Please review everything bef
 3. Install and select a Nerd Font in Terminal (see "Font" below)
 4. Install [homebrew](https://brew.sh) (also required on Linux for many tools that are very boilerplatey to install on various distros otherwise)
 5. Install `chezmoi` using `brew`
-6. Run `chezmoi init --force --apply [this_repos_url]`
+6. Run `chezmoi init --less-interactive --apply [this_repos_url]` to prompt before overwriting existing files
 7. Open a new shell to view the results
 
 ## Main Moving Parts

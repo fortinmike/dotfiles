@@ -2,4 +2,5 @@ README.md
 AGENTS.md
 {{ if ne .chezmoi.os "darwin" }}
 .local/bin/wherefrom
+.local/bin/osc52pty
 {{ end }}
